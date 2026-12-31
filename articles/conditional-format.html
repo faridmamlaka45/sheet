@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خلي الشيت ينبهك لوحده | شيت</title>
+<meta name="description" content="تلوين تلقائي للمتأخر والمخزون القليل والأرقام الغريبة، بقواعد بتشتغل على طول.">
+<link rel="canonical" href="https://faridmamlaka45.github.io/sheet/articles/conditional-format.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="خلي الشيت ينبهك لوحده | شيت">
+<meta property="og:description" content="تلوين تلقائي للمتأخر والمخزون القليل والأرقام الغريبة، بقواعد بتشتغل على طول.">
+<meta property="og:url" content="https://faridmamlaka45.github.io/sheet/articles/conditional-format.html">
+<meta property="og:site_name" content="شيت">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"خلي الشيت ينبهك لوحده","datePublished":"2026-12-15","inLanguage":"ar","author":{"@type":"Person","name":"فريد مملكة"},"mainEntityOfPage":"https://faridmamlaka45.github.io/sheet/articles/conditional-format.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site">
+  <a class="brand" href="../index.html">شيت</a>
+  <nav>
+    <a href="../index.html">المقالات</a>
+    <a href="../about.html">عن الموقع</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+<header class="post-head">
+<h1>خلي الشيت ينبهك لوحده</h1>
+<p class="meta"><time datetime="2026-12-15">15 ديسمبر 2026</time> · 3 دقايق قراية</p>
+</header>
+<div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+<div class="prose">
+<p>الشيت الكويس هو اللي بيقولك فيه إيه من غير ما تقرا كل خلية. الأرقام اللي محتاجة انتباه تبقى ملونة، والباقي يبقى هادي. ده اللي بيعمله Conditional Formatting.</p>
+
+<h2>الحالة الأولى: المتأخر عن تاريخ اليوم</h2>
+
+<p>عندك عمود «تاريخ الاستحقاق». عايز الخلية تتلون لما التاريخ يعدي والفاتورة لسه مش مدفوعة.</p>
+
+<ol>
+<li>حدد العمود (من غير العنوان).</li>
+<li>Home ← Conditional Formatting ← New Rule ← Use a formula.</li>
+<li>اكتب المعادلة:</li>
+</ol>
+
+<pre><code>=AND($D2&lt;TODAY(), $E2&lt;&gt;"مدفوعة")</code></pre>
+
+<ol start="4">
+<li>اختار لون أحمر خفيف، وOK.</li>
+</ol>
+
+<p>لاحظ علامة <code>$</code> قبل حرف العمود بس. ده معناه إن العمود ثابت والصف بيتحرك، فالقاعدة بتتطبق على كل صف لوحده. لو حطيت <code>$D$2</code> كده بتثبت الخلية، والقاعدة هتتحقق من خلية واحدة بس، وده أشهر سبب لـ«القاعدة مش شغالة».</p>
+
+<h2>المخزون القليل</h2>
+
+<pre><code>=$F2&lt;=$G2</code></pre>
+
+<p>لو الرصيد أقل من أو يساوي حد الطلب، الخلية بتتلون. وبكده بتبص على الشيت مرة في الأسبوع وتعرف اللي محتاج طلب.</p>
+
+<h2>الأرقام الغريبة</h2>
+
+<p>أي قيمة أكبر من حد معين أو أصغر من صفر بتبان فورًا:</p>
+
+<pre><code>=$E2&gt;50000</code></pre>
+
+<p>أو القيم السالبة في عمود مبيعات، اللي غالبًا معناها مرتجع متسجلش صح:</p>
+
+<pre><code>=$E2&lt;0</code></pre>
+
+<h2>الأعمدة اللي فيها نص</h2>
+
+<p>«يحتوي على» أسهل من المعادلة:</p>
+
+<ul>
+<li>Highlight Cells Rules ← Text that Contains ← اكتب الكلمة ← اختار اللون.</li>
+</ul>
+
+<p>مفيدة جدًا لعمود الحالة: كل «ملغية» تبقى رمادي، كل «مستحقة» تبقى أصفر.</p>
+
+<h2>البيانات المكررة</h2>
+
+<p>عايز تعرف لو رقم فاتورة اتسجل مرتين:</p>
+
+<ul>
+<li>Highlight Cells Rules ← Duplicate Values ← اختار لون.</li>
+</ul>
+
+<p>وبديل بالمعادلة لو عايز تتحكم أكتر:</p>
+
+<pre><code>=COUNTIF($A:$A,$A2)&gt;1</code></pre>
+
+<h2>تدرج لوني وشريط بيانات</h2>
+
+<p>في عمود أرقام كبير، Data Bars بتخلي كل خلية فيها شريط بنسبة قيمتها، بتبان فيها الأرقام الكبيرة من نظرة. Color Scales بتلون من الأحمر للأخضر. وIcon Sets بتحط سهم أو دايرة.</p>
+
+<p>خد بالك: الشرائط والتدرجات شكلها حلو بس بتضلل لو الفرق بين الأرقام صغير. لو كل القيم بين 1000 و1100، التدرج هيخلي 1000 يبان أحمر فاتح كأنه كارثة. استخدمها لما المدى واسع فعلًا.</p>
+
+<h2>ترتيب القواعد</h2>
+
+<p>لما يبقى عندك أكتر من قاعدة على نفس الخلايا، الترتيب بيفرق. من Conditional Formatting ← Manage Rules، تقدر تحرك القواعد فوق وتحت، وتحدد «Stop If True» لأي قاعدة تمنع اللي بعدها.</p>
+
+<p>مثال عملي: عندك قاعدة «مدفوعة = أخضر» وقاعدة «متأخر = أحمر». لو الفاتورة مدفوعة ومتأخرة، عايز مين يكسب؟ غالبًا «مدفوعة». فحطها فوق وفعّل Stop If True.</p>
+
+<h2>حاجات بتكسر القواعد</h2>
+
+<ul>
+<li><strong>النطاق</strong>: لو النطاق بيبدأ من D2 والقاعدة بتشاور على D1، كل الصفوف هتتزحزح. اتأكد إن أول خلية في النطاق هي اللي في المعادلة.</li>
+<li><strong>النص مقابل الرقم</strong>: <code>="5"</code> مش زي <code>=5</code>. لو العمود فيه أرقام مخزنة كنص، المقارنة بتفشل.</li>
+<li><strong>النسخ واللزق</strong>: لو نسخت خلية ملونة، التنسيق بيمشي معاها. لو عايز تنقل القيمة بس، استخدم Paste Special ← Values.</li>
+<li><strong>الأداء</strong>: قواعد كتير على أعمدة كاملة بتخلي الملف تقيل. حدد النطاق المستخدم بس.</li>
+</ul>
+
+<h2>فكرة تستاهل</h2>
+
+<p>في أي شيت بيتابعه أكتر من شخص، اعمل «لوحة» صغيرة فوق فيها 3 خلايا:</p>
+
+<ul>
+<li>عدد الفواتير المتأخرة: <code>=COUNTIFS($D:$D,"&lt;"&amp;TODAY(),$E:$E,"&lt;&gt;مدفوعة")</code></li>
+<li>إجمالي المتأخر: <code>=SUMIFS($F:$F,$D:$D,"&lt;"&amp;TODAY(),$E:$E,"&lt;&gt;مدفوعة")</code></li>
+<li>أصناف محتاجة طلب: <code>=COUNTIF($F:$F,"&lt;="&amp;$G2)</code>، أو COUNTIFS أدق لو الأعمدة متطابقة.</li>
+</ul>
+
+<p>وحط Conditional Formatting على الخلايا دي بحيث لو الرقم أكبر من صفر يتلون. كده أي حد بيفتح الملف بيعرف في ثانية إذا كان فيه حاجة محتاجة تصرف ولا لأ.</p>
+<h2>التلوين على مستوى الصف كله</h2>
+
+<p>ساعات عايز الصف كله يتلون مش الخلية. الحل: حدد الصفوف كلها (مثلاً A2:H500)، واكتب المعادلة بعلامة دولار قبل العمود بس:</p>
+
+<pre><code>=$E2="متأخرة"</code></pre>
+
+<p>كده الصف كله بيتلون لما الحالة في العمود E تبقى «متأخرة». ولو حددت عمود واحد بس بنفس المعادلة، هتتلون خلية واحدة.</p>
+
+<p>خد بالك من حاجة: التنسيق بيتطبق على النطاق اللي انت محدد، مش على الصف كامل. لو فيه أعمدة برة النطاق، مش هتتلون.</p>
+
+<h2>قواعد على التواريخ</h2>
+
+<p>عندك قايمة جاهزة: Highlight Cells Rules ← A Date Occurring، وفيها «امبارح»، «النهاردة»، «الأسبوع الجاي»، «الشهر الجاي». دي أسرع من المعادلات للاستخدامات الشائعة.</p>
+
+<p>لكن للأسف دي بتعتمد على تاريخ الجهاز. لو الشيت هيتفتح على أجهزة بتواريخ مختلفة، الألوان هتختلف. في الحالة دي استخدم المعادلة بـ <code>TODAY()</code> عشان تبقى صريحة ومفهومة لأي حد يفتح الملف بعدك.</p>
+
+</div>
+<div class="ad-slot" data-slot="bottom" aria-hidden="true"></div>
+</article>
+<nav class="pager"><a href="data-validation.html">→ قوايم منسدلة تمنع الغلط من الأول</a><a href="numbers-as-text.html">الأرقام اللي بتتحول لنص وترفض تتجمع ←</a></nav>
+</main>
+<footer class="site">
+  <p>شيت — إكسل بالعربي للشغل الصغير</p>
+  <p class="small"><a href="../about.html">عن الموقع</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>
