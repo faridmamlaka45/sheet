@@ -4,7 +4,11 @@
    وغيّر enabled لـ true. كل الصفحات هتشيل إعلانات في نفس اللحظة.
    ============================================================ */
 window.SHEET_ADS = {
-  enabled: false,
+  enabled: true,
+
+  /* كود شبكة الإعلانات نفسها (Monetag — In-Page Push، zone 12612770).
+     بيتحمّل مرة واحدة في الصفحة. */
+  network: "<script>(function(s){s.dataset.zone='12612770',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))<\/script>",
 
   slots: {
     // أعلى الصفحة الرئيسية
@@ -47,6 +51,9 @@ window.SHEET_ADS = {
   }
 
   function run() {
+    if (cfg.network) {
+      mount(document.body, cfg.network);
+    }
     var boxes = document.querySelectorAll(".ad-slot[data-slot]");
     for (var i = 0; i < boxes.length; i++) {
       var box = boxes[i];
