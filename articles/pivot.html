@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivot Table في عشر دقايق | شيت</title>
+<meta name="description" content="من جدول فيه ألف صف لتقرير بالمبيعات لكل شهر وكل مندوب، بسحب ورمي.">
+<link rel="canonical" href="https://faridmamlaka45.github.io/sheet/articles/pivot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pivot Table في عشر دقايق | شيت">
+<meta property="og:description" content="من جدول فيه ألف صف لتقرير بالمبيعات لكل شهر وكل مندوب، بسحب ورمي.">
+<meta property="og:url" content="https://faridmamlaka45.github.io/sheet/articles/pivot.html">
+<meta property="og:site_name" content="شيت">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pivot Table في عشر دقايق","datePublished":"2026-12-11","inLanguage":"ar","author":{"@type":"Person","name":"فريد مملكة"},"mainEntityOfPage":"https://faridmamlaka45.github.io/sheet/articles/pivot.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site">
+  <a class="brand" href="../index.html">شيت</a>
+  <nav>
+    <a href="../index.html">المقالات</a>
+    <a href="../about.html">عن الموقع</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+<header class="post-head">
+<h1>Pivot Table في عشر دقايق</h1>
+<p class="meta"><time datetime="2026-12-11">11 ديسمبر 2026</time> · 3 دقايق قراية</p>
+</header>
+<div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+<div class="prose">
+<p>Pivot Table هي أسرع حاجة في إكسل تحول بيها جدول بيانات طويل لتقرير مقروء، من غير معادلات ولا نسخ ولزق. لو عمرك ما استخدمتها، ده المقال اللي بيخليك تستخدمها النهاردة.</p>
+
+<h2>الأساس: بيانات خام بشكل صح</h2>
+
+<p>Pivot مش بتحب الشيتات المرتبة للطباعة. هي عايزة جدول مسطح: صف لكل حركة، وعمود لكل صفة. زي كده:</p>
+
+<table>
+<thead><tr><th>التاريخ</th><th>العميل</th><th>المندوب</th><th>الصنف</th><th>الكمية</th><th>المبلغ</th></tr></thead>
+<tbody>
+<tr><td>2026-11-02</td><td>مطعم النور</td><td>أحمد</td><td>دهان</td><td>12</td><td>3600</td></tr>
+<tr><td>2026-11-02</td><td>ورشة السلام</td><td>منى</td><td>سيراميك</td><td>4</td><td>1200</td></tr>
+</tbody>
+</table>
+
+<p>مهم جدًا: صف عنوان واحد بس فوق، من غير خلايا مدموجة، ومن غير صفوف فاضية، ومن غير إجماليات في النص. لو الجدول فيه خلايا مدموجة، Pivot هتطلعلك رسالة خطأ أو تقرير ناقص.</p>
+
+<h2>خطوات الإنشاء</h2>
+
+<ol>
+<li>دوس على أي خلية جوه الجدول.</li>
+<li>Insert ← PivotTable.</li>
+<li>اختار New Worksheet عشان يبقى عندك مكان واسع.</li>
+<li>هتلاقي لوحة على اليمين فيها أربع خانات: Filters، Columns، Rows، Values.</li>
+</ol>
+
+<p>اسحب «المندوب» لخانة Rows، واسحب «المبلغ» لخانة Values. في ثانية هتلاقي جدول فيه كل مندوب وإجمالي مبيعاته. جرّب تسحب «الصنف» لخانة Columns: بقى عندك مصفوفة كاملة.</p>
+
+<h2>الأشهر والتواريخ</h2>
+
+<p>لو سحبت التاريخ لخانة Rows، إكسل بيجمعهم لوحده في مجموعات: سنين ← أرباع ← شهور ← أيام. لو مش عايز التجميع ده، Right click ← Ungroup.</p>
+
+<p>وخد بالك: لو التواريخ مخزنة كنص، مش هتتجمع، وهتلاقي كل يوم لوحده أو كل صف لوحده. ده أول حاجة تتأكد منها لما Pivot تطلع شكل غريب.</p>
+
+<h2>Values: مش دايماً مجموع</h2>
+
+<p>إجمالي المبيعات هو البداية بس. دوس على الحقل في خانة Values ← Value Field Settings، وهتلاقي:</p>
+
+<ul>
+<li><strong>Count</strong>: عدد الفواتير، مفيد تعرف عدد العمليات مش قيمتها.</li>
+<li><strong>Average</strong>: متوسط الفاتورة.</li>
+<li><strong>Max / Min</strong>: أكبر وأصغر عملية.</li>
+<li><strong>% of Grand Total</strong>: نسبة كل مندوب من الإجمالي.</li>
+</ul>
+
+<p>النسبة دي مفيدة أكتر من الرقم في معظم التقارير: «أحمد عمل 40% من المبيعات» أسهل في الفهم من «أحمد عمل 48 ألف».</p>
+
+<h2>الترتيب والفلترة</h2>
+
+<p>في عمود الصفوف، اضغط السهم الصغير جنب «Row Labels» وهتلاقي Sort Largest to Smallest. كده تعرف أحسن مندوب أو أكتر صنف مبيعًا بضغطة.</p>
+
+<p>وفي خانة Filters، حط «الشهر» مثلاً، وتبقى قادر تشوف تقرير شهر واحد من غير ما تغير الجدول الأصلي. ولو عايز تقرير لكل شهر في صفحة لوحدة، فيه خيار اسمه Show Report Filter Pages، بيعمل صفحة لكل قيمة في الفلتر.</p>
+
+<h2>التحديث</h2>
+
+<p>Pivot بتقرأ البيانات وقت إنشائها. لو ضفت صفوف جديدة للجدول، التقرير مش هيتحدث لوحده. الحل:</p>
+
+<ul>
+<li>حوّل البيانات لجدول (Insert ← Table) قبل ما تعمل Pivot، وساعتها التحديث بياخد الصفوف الجديدة لوحده.</li>
+<li>أو دوس Right click ← Refresh.</li>
+<li>وفي PivotTable Options، فيه خيار Refresh data when opening the file، شغله وخلص.</li>
+</ul>
+
+<h2>حاجات بتلخبط الناس</h2>
+
+<ul>
+<li><strong>القيم فاضية</strong>: لو خلية بتطلع فاضية بدل صفر، ده بسبب إعداد Show items with no data. في الغالب مش مشكلة.</li>
+<li><strong>«(blank)» في الصفوف</strong>: معناه فيه صفوف في البيانات من غير قيمة في العمود ده. إما تملأها أو تفلترها.</li>
+<li><strong>الأرقام بتطلع كنص</strong>: لو العمود فيه نصوص، Pivot بيعدها مش بيجمعها. راجع العمود قبل الإنشاء.</li>
+<li><strong>ترتيب الشهور غلط</strong>: لو الأسماء نص (يناير، فبراير)، إكسل بيرتبهم أبجديًا. الحل: استخدم تاريخ حقيقي واعمل Group by Month.</li>
+</ul>
+
+<h2>Pivot ولا معادلات؟</h2>
+
+<p>لو التقرير بتاعك بيتغير كل شهر (شهر مختلف، مندوب مختلف)، Pivot أسرع بكتير. لو محتاج تقرير ثابت الشكل بيدخل في ورقة تانية أو في داشبورد، SUMIFS أنضف لأنها بتتحدث لوحدها ومش محتاجة Refresh.</p>
+
+<p>وأحسن حل في الشغل الحقيقي: الاتنين. Pivot للاستكشاف (تعرف إيه اللي بيحصل)، وSUMIFS للتقارير اللي بتتعرض كل يوم.</p>
+<h2>الجزء اللي الناس بتفوته: Slicers</h2>
+
+<p>Slicer هو زرار فلتر شكله حلو، بيخلي اللي بيستخدم التقرير يفلتر من غير ما يفتح قوايم إكسل. دوس على الـ Pivot، وبعدين PivotTable Analyze ← Insert Slicer، واختار «المندوب» و«الصنف».</p>
+
+<p>كده أي حد يفتح الشيت يدوس على اسم ويشوف أرقامه في ثانية. ومعاه خيار Timeline للتواريخ، اللي بيديك شريط زمني تسحب منه الشهور.</p>
+
+<p>ودي أهم حاجة في التقارير: إن اللي بيستخدمها يقدر يجيب إجابة سؤاله بنفسه، من غير ما يطلب منك تعديل الشيت. التقرير اللي محتاج تدخل كل مرة مش تقرير، ده خدمة.</p>
+
+<h2>قبل ما تعتمد على Pivot</h2>
+
+<p>اتأكد إن كل عمود فيه نوع بيانات واحد: التواريخ تواريخ، والأرقام أرقام، والحالات نص موحد. Pivot بيوريك مشاكل البيانات بسرعة، لو لقيت «أحمد» و«احمد» كصفين مختلفين، دي فرصة تنضف البيانات قبل ما التقرير يطلع غلط قدام حد.</p>
+
+</div>
+<div class="ad-slot" data-slot="bottom" aria-hidden="true"></div>
+</article>
+<nav class="pager"><a href="sumifs.html">→ SUMIFS: اجمع اللي انت عايزه بس</a><a href="inventory.html">جدول المخزون: اعرف الفاضل قبل ما يخلص ←</a></nav>
+</main>
+<footer class="site">
+  <p>شيت — إكسل بالعربي للشغل الصغير</p>
+  <p class="small"><a href="../about.html">عن الموقع</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>
