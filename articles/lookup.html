@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLOOKUP و XLOOKUP: امتى تستخدم مين | شيت</title>
+<meta name="description" content="الفرق بين الاتنين، أخطاء VLOOKUP الشهيرة، وإزاي تكتب lookup مش بيكسر مع تغيير الأعمدة.">
+<link rel="canonical" href="https://faridmamlaka45.github.io/sheet/articles/lookup.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VLOOKUP و XLOOKUP: امتى تستخدم مين | شيت">
+<meta property="og:description" content="الفرق بين الاتنين، أخطاء VLOOKUP الشهيرة، وإزاي تكتب lookup مش بيكسر مع تغيير الأعمدة.">
+<meta property="og:url" content="https://faridmamlaka45.github.io/sheet/articles/lookup.html">
+<meta property="og:site_name" content="شيت">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VLOOKUP و XLOOKUP: امتى تستخدم مين","datePublished":"2026-12-09","inLanguage":"ar","author":{"@type":"Person","name":"فريد مملكة"},"mainEntityOfPage":"https://faridmamlaka45.github.io/sheet/articles/lookup.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site">
+  <a class="brand" href="../index.html">شيت</a>
+  <nav>
+    <a href="../index.html">المقالات</a>
+    <a href="../about.html">عن الموقع</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+<header class="post-head">
+<h1>VLOOKUP و XLOOKUP: امتى تستخدم مين</h1>
+<p class="meta"><time datetime="2026-12-09">9 ديسمبر 2026</time> · 4 دقايق قراية</p>
+</header>
+<div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+<div class="prose">
+<p>لو عندك جدول فيه أكواد أصناف وأسعارها، وجدول تاني فيه فواتير بتذكر الكود بس، محتاج معادلة تجيب السعر من الجدول الأول. دي وظيفة VLOOKUP و XLOOKUP، وهي من أكتر المعادلات اللي بتوفر وقت في الشغل اليومي.</p>
+
+<h2>VLOOKUP: الأساسيات</h2>
+
+<p>شكلها:</p>
+
+<pre><code>=VLOOKUP(A2, Prices!$A$2:$C$500, 3, FALSE)</code></pre>
+
+<p>اقرأها كده: دوّر على قيمة الخلية A2 في العمود الأول من نطاق الأسعار، ولما تلاقيها هات القيمة من العمود التالت، وخليك دقيق، تطابق تام.</p>
+
+<p>الـ <code>FALSE</code> في الآخر مش اختياري. لو سبتها فاضية أو كتبت TRUE، إكسل هيدور على «أقرب قيمة» ويطلعلك سعر غلط من غير ما يشتكي. ده أشهر سبب لأسعار غلط في فواتير معمولة بإكسل.</p>
+
+<h2>عيب VLOOKUP الأول: العمود لازم يبقى الأول</h2>
+
+<p>VLOOKUP بيدور في أول عمود من النطاق اللي بتديه بس. لو الأكواد في العمود C والأسماء في العمود A، مش هتعرف تدور على الكود. الحل القديم إنك تعيد ترتيب الأعمدة، وده بيكسر أي حاجة تانية بتستخدم الجدول.</p>
+
+<p>الحل الصح: XLOOKUP.</p>
+
+<pre><code>=XLOOKUP(A2, Prices!$C$2:$C$500, Prices!$B$2:$B$500, "مش موجود")</code></pre>
+
+<p>تقولله: دور على A2 في العمود C، وهات المقابل من العمود B. مفيش ترقيم أعمدة، مفيش حساب «هو العمود رقم كام»، ومفيش مشكلة لو حد ضاف عمود في النص.</p>
+
+<h2>عيب VLOOKUP التاني: العمود رقم كام؟</h2>
+
+<p>لما الجدول بيكبر، الأعمدة بتتحرك، ورقم 3 اللي كتبته من شهر بيبقى بيجيب حاجة تانية. الأعراض: أرقام غريبة في الفاتورة ومحدش عارف ليه. مع XLOOKUP الحكاية دي مش موجودة أصلًا لأنك بتشاور على العمود نفسه.</p>
+
+<p>وفي VLOOKUP، لو مضطر تستخدمه، استخدم <code>COLUMN()</code> أو <code>MATCH()</code> بدل رقم ثابت، لكن ده تعقيد مش مستحق لو XLOOKUP متاح.</p>
+
+<h2>XLOOKUP متاح فين؟</h2>
+
+<p>XLOOKUP موجود في Excel 2021 وما بعده، وفي Microsoft 365، وفي Google Sheets كـ XLOOKUP برضه. لو نسخة إكسل عندك قديمة (2016 أو 2019)، الدالة مش موجودة وهتلاقي <code>#NAME?</code>. في الحالة دي استخدم VLOOKUP بحذر، أو INDEX و MATCH:</p>
+
+<pre><code>=INDEX(Prices!$B$2:$B$500, MATCH(A2, Prices!$C$2:$C$500, 0))</code></pre>
+
+<p>INDEX و MATCH بيعملوا نفس الشغل بأي ترتيب أعمدة، وبيشتغلوا على كل النسخ. الصفر في MATCH معناه تطابق تام.</p>
+
+<h2>«مش موجود» بدل #N/A</h2>
+
+<p>لما الدالة مش بتلاقي القيمة، بترجع <code>#N/A</code>، والصفحة كلها بتبقى مليانة أخطاء. مع XLOOKUP، الحل جوه الدالة نفسها: الوسيط الرابع هو «لو مش موجود»:</p>
+
+<pre><code>=XLOOKUP(A2, Prices!$C$2:$C$500, Prices!$B$2:$B$500, 0)</code></pre>
+
+<p>مع VLOOKUP، لازم تلتفها في IFERROR:</p>
+
+<pre><code>=IFERROR(VLOOKUP(A2, Prices!$A$2:$C$500, 3, FALSE), 0)</code></pre>
+
+<p>لكن خد بالك: IFERROR بيغطي أي خطأ، مش بس «مش موجود». لو المعادلة فيها غلطة تانية، هتختفي جوه الصفر ومش هتعرف. أحيانًا الأفضل تسيب #N/A يبان، عشان تعرف إن فيه كود جديد مش متسجل في جدول الأسعار. الأخطاء الظاهرة أرحم من الأخطاء المخباية.</p>
+
+<h2>مشكلة حقيقية: المسافات</h2>
+
+<p>أكتر سبب لـ #N/A مش إن الكود غلط، هو إن فيه مسافة في آخره. الكود في الفاتورة «A-12 » والكود في جدول الأسعار «A-12». الدالة مش بتلاقي. الحل:</p>
+
+<pre><code>=XLOOKUP(TRIM(A2), Prices!$C$2:$C$500, Prices!$B$2:$B$500, 0)</code></pre>
+
+<p>ولو المشكلة في الجدول نفسه مش في الخلية، نضّف العمود كله بـ TRIM في عمود مساعد مرة واحدة، وبعدين انسخه والصقه كقيم.</p>
+
+<h2>حاجات صغيرة بتفرق</h2>
+
+<ul>
+<li><strong>الحروف الكبيرة والصغيرة</strong>: الدالتين مش بتفرقوا بين <code>abc</code> و <code>ABC</code>.</li>
+<li><strong>الأرقام المخزنة كنص</strong>: لو الكود 1001 متخزن كنص في جدول ورقم في الجدول التاني، مش هيتقابلوا. ده موضوع مقال الأرقام المخزنة كنص.</li>
+<li><strong>النطاقات</strong>: استخدم نطاق محدد أو جدول (Table) بدل العمود كله، عشان الملف ميبطأش.</li>
+<li><strong>الأعمدة المخفية</strong>: VLOOKUP بيعتمد على الأعمدة في النطاق اللي انت حددته، مش على اللي شايفه. لو فيه عمود مخفي جوه النطاق، رقم العمود بيتحسب معاه.</li>
+</ul>
+
+<p>القاعدة اللي بتخلص من 90% من مشاكل الدالة دي: حوّل جدول البيانات لجدول حقيقي (Insert ← Table)، وسمّي الأعمدة بأسماء واضحة، واستخدم XLOOKUP لو النسخة بتاعتك بتدعمها. الوقت اللي هتصرفه في ترتيب الجدول مرة واحدة أرخص من تصليح عشر معادلات كل شهر.</p>
+<h2>الفرق العملي في السرعة</h2>
+
+<p>VLOOKUP بيدور في أول عمود، ولما تلاقي القيمة بيرجع لعمود معين. المشكلة إنه بيقرأ النطاق كله كل مرة، ففي ملفات كبيرة بيبقى بطيء.</p>
+
+<p>XLOOKUP أسرع في العادة، وبيوقف عند أول تطابق. وفي الملفات اللي فيها 50 ألف صف وأكتر، الفرق بيبان في ثواني.</p>
+
+<p>ولو محتاج ترجع أكتر من عمود مرة واحدة، XLOOKUP بيرجع صف كامل:</p>
+
+<pre><code>=XLOOKUP(A2, الأسعار!A:A, الأسعار!B:D)</code></pre>
+
+<p>كده بترجع السعر والوحدة والملاحظة في تلات خلايا مرة واحدة (في النسخ اللي بتدعم spill). ودي حاجة VLOOKUP مش بيعملها.</p>
+
+<h2>الترتيب قبل الدالة</h2>
+
+<p>لو بتستخدم VLOOKUP بتطابق تقريبي (TRUE) للشرائح (زي شرائح الخصم)، الجدول لازم يبقى مرتب تصاعديًا. لو مش مرتب، النتيجة بتطلع عشوائية من غير أي رسالة خطأ. ودي من أكتر مصادر الأرقام الغلط اللي بتعدي على الناس، لأن الشيت بيديك رقم، وانت بتثق فيه.</p>
+
+</div>
+<div class="ad-slot" data-slot="bottom" aria-hidden="true"></div>
+</article>
+<nav class="pager"><a href="expenses.html">→ شيت المصاريف: كل جنيه بيروح فين</a><a href="sumifs.html">SUMIFS: اجمع اللي انت عايزه بس ←</a></nav>
+</main>
+<footer class="site">
+  <p>شيت — إكسل بالعربي للشغل الصغير</p>
+  <p class="small"><a href="../about.html">عن الموقع</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>
