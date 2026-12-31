@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأرقام اللي بتتحول لنص وترفض تتجمع | شيت</title>
+<meta name="description" content="علامة المثلث الأخضر، والمسافة الخفية، والفاصلة العربية. أربع حلول وواحد منهم بس هو الصح.">
+<link rel="canonical" href="https://faridmamlaka45.github.io/sheet/articles/numbers-as-text.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الأرقام اللي بتتحول لنص وترفض تتجمع | شيت">
+<meta property="og:description" content="علامة المثلث الأخضر، والمسافة الخفية، والفاصلة العربية. أربع حلول وواحد منهم بس هو الصح.">
+<meta property="og:url" content="https://faridmamlaka45.github.io/sheet/articles/numbers-as-text.html">
+<meta property="og:site_name" content="شيت">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"الأرقام اللي بتتحول لنص وترفض تتجمع","datePublished":"2026-12-16","inLanguage":"ar","author":{"@type":"Person","name":"فريد مملكة"},"mainEntityOfPage":"https://faridmamlaka45.github.io/sheet/articles/numbers-as-text.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site">
+  <a class="brand" href="../index.html">شيت</a>
+  <nav>
+    <a href="../index.html">المقالات</a>
+    <a href="../about.html">عن الموقع</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+<header class="post-head">
+<h1>الأرقام اللي بتتحول لنص وترفض تتجمع</h1>
+<p class="meta"><time datetime="2026-12-16">16 ديسمبر 2026</time> · 3 دقايق قراية</p>
+</header>
+<div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+<div class="prose">
+<p>أشهر مشهد في إكسل: عمود أرقام واضح قدامك، بتعمل SUM، والنتيجة صفر. أو بتجمع جزء من العمود وبيطلعلك رقم ناقص. السبب في الغالب واحد: الأرقام دي متخزنة كنص، مش كأرقام.</p>
+
+<p>إكسل بيفرق بين الرقم 100 والنص "100". الأول بيتجمع، التاني بيتعد. ولما تحط نص في خلية، بيطلعلك مثلث أخضر صغير في الركن.</p>
+
+<h2>إزاي تعرف إن عندك المشكلة</h2>
+
+<ul>
+<li>مثلث أخضر في ركن الخلية.</li>
+<li>الأرقام متراصة ناحية الشمال بدل اليمين (في الشيت العربي الافتراضي النصوص بتبقى شمال).</li>
+<li>SUM بتطلع صفر أو أقل من المتوقع.</li>
+<li>COUNT بتحسب الخلايا (لأنها نص) لكن SUMIF مش بتلاقيها.</li>
+</ul>
+
+<h2>الحل الأول: Convert to Number</h2>
+
+<p>حدد الخلايا، هيطلعلك علامة تعجب صغيرة جنب التحديد، دوس عليها واختار <strong>Convert to Number</strong>. ده أسرع حل لو الخلايا قليلة.</p>
+
+<p>لو الأرقام كتير، حدد العمود كله، وبعدين Data ← Text to Columns ← Finish. الحركة دي بتمرر كل خلية على محرك التحويل وترجعها رقم. غريبة، بس بتشتغل.</p>
+
+<h2>الحل التاني: الضرب في واحد</h2>
+
+<p>في خلية فاضية اكتب 1، انسخها، حدد الأرقام، وبعدين Paste Special ← Multiply. الضرب بيحول النص لرقم. بعدها امسح الخلية اللي فيها 1.</p>
+
+<p>ونفس الفكرة بـ <code>VALUE</code>:</p>
+
+<pre><code>=VALUE(A2)</code></pre>
+
+<p>أو بالجمع مع صفر:</p>
+
+<pre><code>=A2+0</code></pre>
+
+<p>ودي أسرع طريقة في عمود مساعد: تحط المعادلة، تسحبها، وتنسخ النتيجة كقيم فوق العمود الأصلي.</p>
+
+<h2>الحل التالت: المسافة الخفية</h2>
+
+<p>في حالات كتير الرقم مش نص عادي، هو رقم وفيه مسافة في آخره أو في أوله. المسافة دي جاية من نسخ من موقع أو من تصدير من برنامج تاني. إكسل بيشوف «100 » كنص.</p>
+
+<pre><code>=VALUE(TRIM(A2))</code></pre>
+
+<p><code>TRIM</code> بتشيل المسافات الزيادة، و<code>VALUE</code> بتحول الناتج لرقم. لو المسافة مش عادية (زي المسافة غير القابلة للكسر اللي بتيجي من صفحات الويب)، استخدم:</p>
+
+<pre><code>=VALUE(TRIM(SUBSTITUTE(A2,UNICHAR(160),"")))</code></pre>
+
+<p><code>UNICHAR(160)</code> هي المسافة غير القابلة للكسر. دي بتحل نسبة كبيرة من مشاكل النسخ من المواقع.</p>
+
+<h2>الحل الرابع: الفاصلة العربية</h2>
+
+<p>لو الأرقام جاية من نظام بيستخدم الفاصلة العربية (٫) أو الفاصلة العادية كفاصلة عشرية (100,5)، التحويل بيفشل. الحل:</p>
+
+<pre><code>=VALUE(SUBSTITUTE(A2,",","."))</code></pre>
+
+<p>وبعدها، لو عايزها تظهر بالفاصلة اللي انت متعوّد عليها، التنسيق بيتحكم في العرض مش في القيمة.</p>
+
+<h2>الأرقام اللي مش أرقام خالص</h2>
+
+<p>ساعات الخلية فيها حروف مخباية: <code>1,500 ج.م</code> أو <code>250 EGP</code>. دي مش رقم بأي حال، ولازم تشيل النص:</p>
+
+<pre><code>=VALUE(SUBSTITUTE(SUBSTITUTE(A2," ج.م",""),",",""))</code></pre>
+
+<p>أو في النسخ الحديثة:</p>
+
+<pre><code>=TEXTBEFORE(A2," ")+0</code></pre>
+
+<p>لو النص في النص مش في الآخر، الحل بيبقى معادلة أطول، وأحيانًا أسهل إنك تصلح المصدر: خلي التصدير يطلع أرقام لوحده، والنص في عمود تاني.</p>
+
+<h2>الحل اللي مش حل</h2>
+
+<p>فيه نصايح بتقول «غير تنسيق الخلية لـ Number»، ده مش بيحول حاجة. التنسيق بيغير شكل العرض، مش نوع القيمة. خلية فيها نص "100" لو غيرت تنسيقها لرقم هتفضل نص، وهتفضل مش بتتجمع.</p>
+
+<p>ونفس الحكاية مع إضافة علامة <code>'</code> قبل الرقم، دي بتخلي إكسل يعامل القيمة كنص بشكل صريح. لو لقيت علامة قبل الرقم في شريط الصيغة، شيلها.</p>
+
+<h2>إزاي تمنع المشكلة من الأول</h2>
+
+<ul>
+<li><strong>وقت الاستيراد</strong>: في Data ← From Text/CSV، حدد نوع العمود رقم مش نص، وفي Advanced اختار الفاصلة الصح.</li>
+<li><strong>وقت الإدخال</strong>: لو الشيت بيتكتب فيه بإيد ناس، فعّل Data Validation نوع Decimal. كده محدش يقدر يكتب نص في خانة رقم.</li>
+<li><strong>وقت النسخ من الويب</strong>: استخدم Paste Special ← Values، وبعدها امسح المسافات بـ TRIM.</li>
+<li><strong>الملفات اللي بتيجي من برنامج تاني</strong>: افتحها في Notepad الأول لو ينفع، أو استوردها بـ Power Query بدل الفتح المباشر.</li>
+</ul>
+
+<p>ولو عايز تتأكد إن العمود بقى أرقام فعلًا: حط في خلية فاضية <code>=COUNT(A:A)</code>. لو النتيجة صفر والعمود فيه بيانات، يبقى لسه فيه نصوص.</p>
+<h2>المشكلة في التقارير مش في الخلية</h2>
+
+<p>أخطر أثر للموضوع ده إنه بيبان في التقارير بصمت. SUMIFS بترجع رقم أقل من الحقيقة، Pivot بيعد بدل ما يجمع، والرسم البياني بيطلع ناقص. ومحدش بياخد باله لأن مفيش رسالة خطأ.</p>
+
+<p>عشان كده، أول حاجة تعملها في أي شيت مستلم من حد: خلية تحقق فوق:</p>
+
+<pre><code>=COUNTA(A2:A1000)-COUNT(A2:A1000)</code></pre>
+
+<p>لو النتيجة أكبر من صفر، فيه خلايا مش أرقام. الرقم ده هو عدد الخلايا اللي محتاجة تصليح.</p>
+
+<h2>الوقاية أرخص من العلاج</h2>
+
+<p>لو الشيت بيتكتب فيه بإيد ناس، التحقق من البيانات (Data Validation) نوع Decimal على أعمدة الأرقام بيمنع المشكلة من أول يوم. ولو البيانات بتتستورد، عرّف نوع العمود وقت الاستيراد.</p>
+
+<p>ولو بتنسخ من موقع، استخدم Paste Special ← Values وبعدها TRIM، أو استورد بـ Power Query بدل النسخ. عشر ثواني زيادة في اللصق بتوفر ساعة تصليح بعدين.</p>
+
+</div>
+<div class="ad-slot" data-slot="bottom" aria-hidden="true"></div>
+</article>
+<nav class="pager"><a href="conditional-format.html">→ خلي الشيت ينبهك لوحده</a><a href="dates.html">مشكلة التواريخ: ٣/٤ يعني ايه بالظبط ←</a></nav>
+</main>
+<footer class="site">
+  <p>شيت — إكسل بالعربي للشغل الصغير</p>
+  <p class="small"><a href="../about.html">عن الموقع</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>
