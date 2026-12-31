@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنضيف الأسماء والعناوين اللي جاية من برة | شيت</title>
+<meta name="description" content="مسافات زيادة وحروف عربية متشابهة وأرقام مخباية في النص. حلول جاهزة قبل ما تعمل أي تقرير.">
+<link rel="canonical" href="https://faridmamlaka45.github.io/sheet/articles/text-clean.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تنضيف الأسماء والعناوين اللي جاية من برة | شيت">
+<meta property="og:description" content="مسافات زيادة وحروف عربية متشابهة وأرقام مخباية في النص. حلول جاهزة قبل ما تعمل أي تقرير.">
+<meta property="og:url" content="https://faridmamlaka45.github.io/sheet/articles/text-clean.html">
+<meta property="og:site_name" content="شيت">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"تنضيف الأسماء والعناوين اللي جاية من برة","datePublished":"2026-12-23","inLanguage":"ar","author":{"@type":"Person","name":"فريد مملكة"},"mainEntityOfPage":"https://faridmamlaka45.github.io/sheet/articles/text-clean.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site">
+  <a class="brand" href="../index.html">شيت</a>
+  <nav>
+    <a href="../index.html">المقالات</a>
+    <a href="../about.html">عن الموقع</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+<header class="post-head">
+<h1>تنضيف الأسماء والعناوين اللي جاية من برة</h1>
+<p class="meta"><time datetime="2026-12-23">23 ديسمبر 2026</time> · 3 دقايق قراية</p>
+</header>
+<div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+<div class="prose">
+<p>أي بيانات جاية من برة، من موقع، من تصدير برنامج، من ملف عميل، بتيجي معاها أوساخ. مسافات زيادة، حروف عربية متشابهة، أرقام جوّه النص، وأسماء مكتوبة بأربع طرق. لو بنيت تقرير على البيانات دي زي ما هي، التقرير هيطلع غلط.</p>
+
+<p>دي الأدوات اللي بتنضف قبل أي شغل.</p>
+
+<h2>المسافات: TRIM</h2>
+
+<pre><code>=TRIM(A2)</code></pre>
+
+<p>بتشيل المسافات الزيادة من الأول والآخر، وبتخلي مسافة واحدة بين الكلمات. المشكلة إن TRIM بتشيل المسافة العادية بس (الكود 32)، مش المسافة غير القابلة للكسر (الكود 160) اللي بتيجي من صفحات الويب. للحالة دي:</p>
+
+<pre><code>=TRIM(SUBSTITUTE(A2,UNICHAR(160)," "))</code></pre>
+
+<p>ودي بتشتغل كتير في الأسماء اللي بتتنسخ من الجيميل أو من نماذج جوجل.</p>
+
+<h2>الحروف اللي بتشبه بعض</h2>
+
+<p>في العربي، فيه حروف بتبان زي بعض وبتتكتب بكودين مختلفين:</p>
+
+<ul>
+<li>الألف: <code>ا</code> و <code>أ</code> و <code>إ</code> و <code>آ</code>.</li>
+<li>الياء: <code>ي</code> و <code>ى</code>.</li>
+<li>التاء المربوطة: <code>ة</code> و <code>ه</code>.</li>
+<li>الهمزة: <code>ء</code> و <code>ئ</code> و <code>ؤ</code>.</li>
+</ul>
+
+<p>عشان كده «مصطفى» و«مصطفي» بيطلعوا عميلين مختلفين في التقرير. الحل معادلة توحيد:</p>
+
+<pre><code>=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2,"أ","ا"),"إ","ا"),"ى","ي")</code></pre>
+
+<p>ولو عايز توحّد التاء المربوطة والهاء، زوّد طبقة تانية بـ SUBSTITUTE. المعادلة بتطول، بس بتتعمل مرة واحدة في عمود مساعد وبعدها تنسخ كقيم.</p>
+
+<p>وفي النسخ الحديثة، ممكن تستخدم <code>REDUCE</code> أو <code>LET</code> عشان تختصر، بس لو مش متأكد إنها شغالة عندك، الطبقات المتداخلة أضمن.</p>
+
+<h2>الأرقام جوّه النص</h2>
+
+<p>عناوين فيها أرقام (شارع 9، عمارة 12) أو أكواد فيها حروف. لو عايز تفصل:</p>
+
+<pre><code>=TEXTBEFORE(A2," ")</code></pre>
+<pre><code>=TEXTAFTER(A2," ")</code></pre>
+
+<p>ودي في النسخ الحديثة. للنسخ القديمة:</p>
+
+<pre><code>=LEFT(A2,FIND(" ",A2)-1)</code></pre>
+
+<p>ولو الأرقام في آخر النص مش في أوله، <code>RIGHT</code> و <code>LEN</code> بيعملوا الشغل:</p>
+
+<pre><code>=RIGHT(A2,LEN(A2)-FIND("@",SUBSTITUTE(A2," ","@",LEN(A2)-LEN(SUBSTITUTE(A2," ","")))))</code></pre>
+
+<p>المعادلة دي بتجيب الكلمة الأخيرة بعد آخر مسافة. شكلها مرعب، بس هي أسهل من محاولة تجزئة النص بإيدك.</p>
+
+<h2>دمج الأعمدة وتقسيمها</h2>
+
+<p>الاسم الأول واسم العائلة في عمودين، وعايزهم في عمود واحد:</p>
+
+<pre><code>=A2&amp;" "&amp;B2</code></pre>
+
+<p>أو بـ TEXTJOIN لو فيه خلايا فاضية:</p>
+
+<pre><code>=TEXTJOIN(" ",TRUE,A2:C2)</code></pre>
+
+<p>الـ TRUE معناها «اتجاهل الفاضي»، فمش هيطلعلك مسافات زيادة لو العمود الأوسط فاضي.</p>
+
+<p>والعكس: تقسيم عمود فيه «الاسم الكامل» لعمودين، أسهل طريقة من غير معادلات هي Data ← Text to Columns ← Delimited ← Space.</p>
+
+<h2>الحالة: كبيرة وصغيرة</h2>
+
+<pre><code>=UPPER(A2)
+=LOWER(A2)
+=PROPER(A2)</code></pre>
+
+<p>PROPER بتحول أول حرف من كل كلمة لكبير. مفيدة في الإنجليزي، بس في العربي مالهاش معنى، فمتستخدمهاش على أسماء عربية.</p>
+
+<h2>التكرار</h2>
+
+<p>عايز تعرف لو الاسم مكرر:</p>
+
+<pre><code>=COUNTIF($B:$B,B2)</code></pre>
+
+<p>لو النتيجة أكبر من 1، فيه تكرار. ولو عايز تشيل التكرار وتحتفظ بأول ظهور:</p>
+
+<ul>
+<li>حدد العمود ← Data ← Remove Duplicates.</li>
+</ul>
+
+<p>بس خد بالك: Remove Duplicates بيشيل صفوف كاملة، ولو الصفوف فيها بيانات تانية مهمة، ممكن تمسح حاجة انت محتاجها. اشتغل على نسخة من الشيت.</p>
+
+<h2>الترتيب اللي بيمشي</h2>
+
+<ol>
+<li>خذ نسخة من البيانات الخام في شيت منفصل، ومتلمسهاش.</li>
+<li>في شيت العمل، ابدأ بـ TRIM على كل أعمدة النص.</li>
+<li>وحّد الحروف العربية المتشابهة.</li>
+<li>صلّح الأرقام المخزنة كنص والتواريخ.</li>
+<li>شيل التكرار.</li>
+<li>بعد كده ابدأ التقارير.</li>
+</ol>
+
+<p>الترتيب ده مهم: لو عملت التقرير الأول وبعدين نضفت، هتضطر تعمله تاني. التنضيف قبل التحليل دايماً.</p>
+
+<h2>حاجة مهمة</h2>
+
+<p>احتفظ بالبيانات الأصلية دايمًا. لو نضفت البيانات ومسحت الأصل، وطلع إن قاعدة التنضيف كانت غلط، مش هتعرف ترجع. شيت «خام» محدش يلمسه، وشيت «نضيف» بيتبني منه كل حاجة.</p>
+<h2>التحقق قبل التنضيف: قايمة سريعة</h2>
+
+<p>قبل ما تبدأ تعدل، خد صورة سريعة للبيانات عشان تعرف حجم المشكلة:</p>
+
+<pre><code>=COUNT(A:A)</code></pre>
+
+<p>لو النتيجة أقل من عدد الصفوف اللي شايفها، يبقى فيه نصوص في عمود المفروض يبقى أرقام.</p>
+
+<pre><code>=COUNTIF(B:B,"* *")</code></pre>
+
+<p>ده بيعد الخلايا اللي فيها مسافات زيادة. والفرق بينه وبين عدد الصفوف الكلي هو عدد الصفوف النضيفة.</p>
+
+<pre><code>=SUMPRODUCT(--(LEN(B:B)&lt;&gt;LEN(TRIM(B:B))))</code></pre>
+
+<p>ده بيعد الخلايا اللي فيها مسافة في الأول أو الآخر بالظبط.</p>
+
+<p>والأهم: بعد التنضيف، قارن العدد قبل وبعد. لو عدد الأسماء نزل بعد TRIM، يبقى كان فيه تكرار مخباي بمسافة، وده مكسب حقيقي، لأن التقرير بقى أدق.</p>
+
+<p>وحاجة أخيرة: لو البيانات بتتحدث كل شهر من نفس المصدر، اعمل خطوات التنضيف مرة واحدة في Power Query بدل ما تعيدها كل مرة. تكلفة الإعداد نص ساعة، وتوفر ساعة كل شهر.</p>
+
+</div>
+<div class="ad-slot" data-slot="bottom" aria-hidden="true"></div>
+</article>
+<nav class="pager"><a href="backup.html">→ النسخ الاحتياطي: ازاي متخسرش شغل سنة</a><a href="if-ifs.html">IF و IFS: خلي الشيت يقرر بدالك ←</a></nav>
+</main>
+<footer class="site">
+  <p>شيت — إكسل بالعربي للشغل الصغير</p>
+  <p class="small"><a href="../about.html">عن الموقع</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>
