@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الطباعة من إكسل: الورقة تطلع مظبوطة | شيت</title>
+<meta name="description" content="إعدادات الصفحة والهوامش وتكرار العناوين، وإزاي تخلي الجدول الكبير يدخل في ورقة.">
+<link rel="canonical" href="https://faridmamlaka45.github.io/sheet/articles/printing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الطباعة من إكسل: الورقة تطلع مظبوطة | شيت">
+<meta property="og:description" content="إعدادات الصفحة والهوامش وتكرار العناوين، وإزاي تخلي الجدول الكبير يدخل في ورقة.">
+<meta property="og:url" content="https://faridmamlaka45.github.io/sheet/articles/printing.html">
+<meta property="og:site_name" content="شيت">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"الطباعة من إكسل: الورقة تطلع مظبوطة","datePublished":"2026-12-18","inLanguage":"ar","author":{"@type":"Person","name":"فريد مملكة"},"mainEntityOfPage":"https://faridmamlaka45.github.io/sheet/articles/printing.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site">
+  <a class="brand" href="../index.html">شيت</a>
+  <nav>
+    <a href="../index.html">المقالات</a>
+    <a href="../about.html">عن الموقع</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+<header class="post-head">
+<h1>الطباعة من إكسل: الورقة تطلع مظبوطة</h1>
+<p class="meta"><time datetime="2026-12-18">18 ديسمبر 2026</time> · 3 دقايق قراية</p>
+</header>
+<div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+<div class="prose">
+<p>الطباعة من إكسل هي اللحظة اللي بيكتشف فيها الواحد إن الشيت اللي تعب عليه شهر بيطلع على الورق في 11 صفحة، نصهم أعمدة مقطوعة وسطور فاضية.</p>
+
+<p>الحكاية مش صعبة، هي خمس إعدادات بتظبط قبل ما تدوس Ctrl+P.</p>
+
+<h2>أول حاجة: منطقة الطباعة</h2>
+
+<p>إكسل بيطبع كل حاجة في الشيت، حتى لو كانت خلية واحدة في آخر الدنيا. عشان كده لازم تحدد انت عايز تطبع إيه:</p>
+
+<ol>
+<li>حدد الخلايا اللي عايزها.</li>
+<li>Page Layout ← Print Area ← Set Print Area.</li>
+</ol>
+
+<p>وبعدها معاينة الطباعة هتعرض الجزء ده بس. لو غلطت، Print Area ← Clear Print Area وابدأ من جديد.</p>
+
+<h2>العرض: Fit to Page</h2>
+
+<p>لو الجدول عريض والأعمدة بتتقطع:</p>
+
+<ul>
+<li>Page Layout ← Scale to Fit.</li>
+<li>خلي <strong>Width: 1 page</strong>، وسيب Height فاضي (Automatic).</li>
+</ul>
+
+<p>كده العرض كله بيدخل في صفحة واحدة، والطول بيتوزع على الصفحات اللي محتاجها. لو خليت الاتنين 1، الجدول الطويل هيتصغر لدرجة إنه يبقى غير مقروء، ودي غلطة شائعة.</p>
+
+<p>وبديل: في إعدادات الطباعة، اختار <strong>Landscape</strong> (أفقي) بدل Portrait. في الجداول اللي فيها 6 أو 7 أعمدة، الورقة الأفقية بتحل المشكلة من غير تصغير.</p>
+
+<h2>تكرار العناوين على كل صفحة</h2>
+
+<p>أهم إعداد في أي جدول طويل، وأكتره نسيانًا:</p>
+
+<ul>
+<li>Page Layout ← Print Titles.</li>
+<li>في <strong>Rows to repeat at top</strong>، حدد صف العنوان (مثلاً <code>$1:$1</code>).</li>
+<li>في <strong>Columns to repeat at left</strong>، حدد عمود الاسم لو الجدول عريض (مثلاً <code>$A:$A</code>).</li>
+</ul>
+
+<p>كده كل صفحة فيها اسم العمود اللي فوقها، ومحدش هيتوه في صفحة 4.</p>
+
+<h2>الهوامش والرأس والتذييل</h2>
+
+<p>Page Layout ← Margins ← Narrow بيديك مساحة أكبر للجدول. وفي نفس القايمة، Custom Margins ← Header/Footer:</p>
+
+<ul>
+<li>حط اسم المشروع أو الشهر في الرأس.</li>
+<li>وحط <strong>Page 1 of ?</strong> في التذييل، بيساعد لما الورق يتلخبط على المكتب.</li>
+<li>وتاريخ الطباعة في التذييل مفيد في التقارير اللي بتتبعت.</li>
+</ul>
+
+<h2>فاصل الصفحات</h2>
+
+<p>ممكن تتحكم انت فين الصفحة تخلص. حدد الصف اللي عايزه يبقى أول صفحة جديدة، وبعدين Page Layout ← Breaks ← Insert Page Break. مفيد لما تقسم تقرير لأقسام (مبيعات، مصاريف، ملخص) كل واحد في صفحة.</p>
+
+<p>وفي عرض Page Break Preview (من View)، بتشوف الصفحات زي ما هتطلع، وتقدر تسحب الخطوط الأزرق بإيدك.</p>
+
+<h2>الطباعة بالأبيض والأسود</h2>
+
+<p>لو الشيت فيه ألوان كتير وطبعت على طابعة أبيض وأسود، التمييز بيضيع. حلين:</p>
+
+<ul>
+<li>Page Layout ← Print Titles ← Sheet ← <strong>Black and white</strong>، بيحول الألوان لتدرجات رمادي بشكل أنضف.</li>
+<li>أو استخدم نمط جدول فيه خطوط واضحة بدل الألوان، وبكده الشكل يبقى مقروء في الحالتين.</li>
+</ul>
+
+<h2>تصدير PDF</h2>
+
+<p>معظم الوقت انت مش محتاج تطبع، محتاج تبعت. File ← Export ← Create PDF/XPS بيعمل ملف PDF بنفس إعدادات الصفحة اللي ظبطتها. ولو بتبعت لعميل، PDF أحسن من إكسل لأنه مش هيتعدل ومش هيطلع غلط على جهازه.</p>
+
+<p>وخلي بالك: لو الشيت فيه معادلات بتتحدث بتاريخ اليوم، الـ PDF بيثبت الصورة في اللحظة دي. لو العميل فتحه بعد أسبوع، الأرقام هتبقى قديمة، وده عادي لو مكتوب في الرأس «تاريخ التقرير».</p>
+
+<h2>مشاكل شائعة</h2>
+
+<ul>
+<li><strong>صفحات فاضية كتير</strong>: غالبًا فيه خلايا بعيدة فيها مسافات أو تنسيق. امسح الصفوف والأعمدة الفاضية، أو حدد Print Area.</li>
+<li><strong>النص العربي مقطوع</strong>: لو الخلية فيها نص طويل، فعّل Wrap Text، وزوّد ارتفاع الصف. وفي إعدادات الصفحة، خلي الورقة أفقية.</li>
+<li><strong>الخط بيتغير</strong>: لو الشيت بخط مش موجود على الطابعة أو على جهاز تاني، الخط بيتبدل والشكل بيبوظ. استخدم خطوط الويندوز الأساسية (Arial، Tahoma) في التقارير اللي هتتطبع عند حد تاني.</li>
+<li><strong>الجدول بيتقطع في نصه</strong>: حدد الصفوف اللي عايزها تفضل مع بعض (Page Layout ← Breaks)، أو فعّل <strong>Keep rows together</strong> في إعدادات الصفحة.</li>
+</ul>
+
+<p>آخر حاجة وأهمها: افتح Print Preview قبل أي طباعة حقيقية. ثانية معاينة بتوفر عشر ورقات وعلبة حبر.</p>
+<h2>خطوط واتجاهات</h2>
+
+<p>في التقارير اللي فيها عربي، اختبر الخط قبل الطباعة: افتح معاينة الطباعة وبص على الحروف. بعض الخطوط بتطلع الحروف مش متصلة على الطابعة أو في PDF. لو حصل كده، غيّر الخط لخط أساسي (Arial أو Tahoma) واطبع تاني.</p>
+
+<p>وخلي اتجاه الورقة أفقية في الجداول، وعشان الطباعة تبقى مضبوطة دايمًا، احفظ الإعدادات جوه الشيت نفسه: Print Area، والعناوين المتكررة، واتجاه الصفحة كلهم بيتحفظوا مع الملف. فمش محتاج تعيدها كل مرة تطبع.</p>
+
+<h2>الطباعة على ورق فيه ترويسة</h2>
+
+<p>لو بتطبع على ورق مطبوع فيه لوجو الشركة، ضبط الهوامش بيبقى أهم من أي حاجة. زوّد الهامش العلوي لحد ما الجدول ينزل تحت اللوجو، وشيل الرأس (Header) من إعدادات الصفحة عشان متطبعش فوق الترويسة.</p>
+
+</div>
+<div class="ad-slot" data-slot="bottom" aria-hidden="true"></div>
+</article>
+<nav class="pager"><a href="dates.html">→ مشكلة التواريخ: ٣/٤ يعني ايه بالظبط</a><a href="mail-merge.html">مئة خطاب بأسماء مختلفة من إكسل ←</a></nav>
+</main>
+<footer class="site">
+  <p>شيت — إكسل بالعربي للشغل الصغير</p>
+  <p class="small"><a href="../about.html">عن الموقع</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>
