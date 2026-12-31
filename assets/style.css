@@ -247,3 +247,30 @@ footer.site a:hover{color:var(--accent)}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
 }
+
+/* ---------- صندوق الأدوات في آخر المقال ---------- */
+.aff-box{
+  margin:2.4rem 0 0;
+  padding:1rem 1.15rem;
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-right:3px solid var(--accent-dim);
+  border-radius:6px;
+}
+.aff-box p{margin:0 0 .55rem;font-size:.96rem;line-height:1.8;color:var(--ink-dim)}
+.aff-box .aff-box-h{margin:0 0 .45rem;color:var(--ink);font-weight:700;font-size:1rem}
+.aff-box p:last-child{margin-bottom:0}
+.aff-box a{font-weight:600}
+/* علامة بتتحط جنب أي لينك أفلييت */
+.aff-tag{
+  display:inline-block;
+  font-size:.72rem;
+  line-height:1.7;
+  padding:0 .4rem;
+  margin-right:.35rem;
+  border:1px solid var(--accent-dim);
+  border-radius:3px;
+  color:var(--accent);
+  vertical-align:.08em;
+  white-space:nowrap;
+}
