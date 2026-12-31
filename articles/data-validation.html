@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قوايم منسدلة تمنع الغلط من الأول | شيت</title>
+<meta name="description" content="خلي الخلية تختار من قايمة جاهزة بدل ما الموظف يكتب اسم العميل بأربع طرق مختلفة.">
+<link rel="canonical" href="https://faridmamlaka45.github.io/sheet/articles/data-validation.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قوايم منسدلة تمنع الغلط من الأول | شيت">
+<meta property="og:description" content="خلي الخلية تختار من قايمة جاهزة بدل ما الموظف يكتب اسم العميل بأربع طرق مختلفة.">
+<meta property="og:url" content="https://faridmamlaka45.github.io/sheet/articles/data-validation.html">
+<meta property="og:site_name" content="شيت">
+<meta name="theme-color" content="#101210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"قوايم منسدلة تمنع الغلط من الأول","datePublished":"2026-12-14","inLanguage":"ar","author":{"@type":"Person","name":"فريد مملكة"},"mainEntityOfPage":"https://faridmamlaka45.github.io/sheet/articles/data-validation.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="site">
+  <a class="brand" href="../index.html">شيت</a>
+  <nav>
+    <a href="../index.html">المقالات</a>
+    <a href="../about.html">عن الموقع</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+<header class="post-head">
+<h1>قوايم منسدلة تمنع الغلط من الأول</h1>
+<p class="meta"><time datetime="2026-12-14">14 ديسمبر 2026</time> · 3 دقايق قراية</p>
+</header>
+<div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+<div class="prose">
+<p>أكتر مشكلة بتواجه أي شيت بيستخدمه أكتر من شخص: نفس الحاجة مكتوبة بأربع طرق. «أحمد» و«احمد» و«أحمد » و«A7med». وبعدها التقرير بيطلع غلط، وانت بتقعد تصحح أسماء بدل ما تشتغل.</p>
+
+<p>الحل مش إنك تزعق مع الناس، الحل إنك تخلي الشيت يرفض الغلط من الأول: قايمة منسدلة.</p>
+
+<h2>قايمة منسدلة من نطاق</h2>
+
+<ol>
+<li>اكتب القايمة في مكان ما في الشيت (مثلاً عمود بعيد أو شيت اسمه «قوايم»).</li>
+<li>حدد الخلية أو العمود اللي هيتكتب فيه.</li>
+<li>Data ← Data Validation.</li>
+<li>Allow ← List، وفي Source حدد نطاق القايمة.</li>
+<li>OK.</li>
+</ol>
+
+<p>دلوقتي الخلية فيها سهم صغير، والاختيار من القايمة بس. مفيش أخطاء إملائية.</p>
+
+<h2>قايمة مكتوبة جوه المعادلة</h2>
+
+<p>لو القايمة قصيرة وثابتة (نعم/لأ، أو مدفوعة/مستحقة/ملغية)، ممكن تكتبها مباشرة:</p>
+
+<pre><code>مدفوعة,مستحقة,ملغية</code></pre>
+
+<p>في خانة Source، بفاصلة بين كل اختيار. خد بالك: الفاصلة هنا هي فاصلة القايمة بتاعة إعدادات الجهاز، وممكن تختلف حسب نسخة الويندوز. لو مشتغلتش، جرّب الفاصلة المنقوطة.</p>
+
+<h2>الخلايا اللي لازم تتصلح</h2>
+
+<p>لو فعّلت التحقق على عمود فيه بيانات قديمة غلط، إكسل مش هيصلحها لوحده. في نافذة Data Validation، دوس <strong>Circle Invalid Data</strong>، وهيرسم دايرة حمرا حوالين كل خلية مخالفة. عدّلها واحدة واحدة، وبعدها امسح الدواير من Data ← Clear Validation Circles.</p>
+
+<h2>الرسالة اللي بتظهر</h2>
+
+<p>التحقق من البيانات ليه تلات تبويبات، والناس بتستخدم أول واحد بس:</p>
+
+<ul>
+<li><strong>Settings</strong>: القايمة نفسها.</li>
+<li><strong>Input Message</strong>: رسالة بتظهر لما حد يدوس على الخلية. استخدمها تقول «اختار من القايمة، متكتبش بإيدك».</li>
+<li><strong>Error Alert</strong>: رسالة لما حد يكتب حاجة غلط. أهم خيار فيها هو النوع:</li>
+</ul>
+
+<table>
+<thead><tr><th>النوع</th><th>بيعمل إيه</th><th>امتى تستخدمه</th></tr></thead>
+<tbody>
+<tr><td>Stop</td><td>بيمنع الإدخال خالص</td><td>لما الغلط بيكسر حسابات</td></tr>
+<tr><td>Warning</td><td>بيسأل «متأكد؟» ويسمح</td><td>لما فيه استثناءات حقيقية</td></tr>
+<tr><td>Information</td><td>بيبلّغ بس</td><td>لما عايز تنبه من غير ما تعطّل</td></tr>
+</tbody>
+</table>
+
+<p>لو الفريق جديد على الشيت، استخدم Warning في أول أسبوعين، وبعدها حوّلها Stop.</p>
+
+<h2>مش القوايم بس</h2>
+
+<p>نفس النافذة بتعمل حاجات تانية مفيدة:</p>
+
+<ul>
+<li><strong>Whole number</strong>: الكمية لازم تبقى رقم صحيح بين 1 و1000.</li>
+<li><strong>Decimal</strong>: السعر لازم يبقى أكبر من صفر.</li>
+<li><strong>Date</strong>: التاريخ لازم يبقى في السنة الحالية، أو بعد تاريخ معين.</li>
+<li><strong>Text length</strong>: كود الصنف لازم يبقى 8 حروف بالظبط.</li>
+<li><strong>Custom</strong>: معادلة انت بتكتبها. مثلاً تمنع تاريخ في المستقبل:</li>
+</ul>
+
+<pre><code>=A2&lt;=TODAY()</code></pre>
+
+<p>الـ Custom هو أقوى خيار، لأنه بيسمح بشروط مترابطة: «لو الحالة مدفوعة، تاريخ الدفع لازم يكون متسجل»:</p>
+
+<pre><code>=OR(B2&lt;&gt;"مدفوعة", C2&lt;&gt;"")</code></pre>
+
+<h2>القايمة اللي بتكبر لوحدها</h2>
+
+<p>لو بتضيف عملاء جدد كل أسبوع، نطاق القايمة الثابت هيقف عند آخر عميل. الحل: حوّل عمود العملاء لجدول (Insert ← Table)، وفي Source اكتب:</p>
+
+<pre><code>=INDIRECT("العملاء[الاسم]")</code></pre>
+
+<p>كده أي اسم جديد بيدخل الجدول بيظهر في القايمة لوحده.</p>
+
+<h2>حاجات صغيرة بتفرق</h2>
+
+<ul>
+<li><strong>القايمة في شيت تاني</strong>: مسموح، بس لازم النطاق يكون مسمّى أو مكتوب صح.</li>
+<li><strong>النسخ واللزق</strong>: لو حد لزق قيمة غلط في خلية عليها تحقق، إكسل بيقبلها في بعض الحالات. الحل إنك تعمل التحقق على عمود كامل مش خلية واحدة.</li>
+<li><strong>الحماية</strong>: التحقق مش حماية. لو عايز تمنع التعديل خالص، استخدم حماية الشيت معاه.</li>
+<li><strong>الأسماء المكررة</strong>: القايمة نفسها لازم تبقى من غير تكرار، وإلا هتلاقي نفس الاسم مرتين في السهم.</li>
+</ul>
+
+<p>قايمة منسدلة واحدة بتوفر ساعات تصحيح كل شهر، وبتمنع تقارير غلط بتتبني على بيانات مش نضيفة. ابدأ بأهم عمود: اسم العميل أو حالة الفاتورة.</p>
+<h2>التحقق اللي بيمنع التكرار</h2>
+
+<p>أهم نوع تحقق في أي شيت فيه أكواد أو أرقام فواتير: منع التكرار. اعمله بـ Custom:</p>
+
+<pre><code>=COUNTIF($A:$A,$A2)=1</code></pre>
+
+<p>كده لو حد حاول يسجل كود موجود، إكسل يرفض. القاعدة دي بتمنع فاتورتين بنفس الرقم، وده نوع الغلط اللي بيكتشف بعد شهرين وقت المراجعة.</p>
+
+<p>ونفس الفكرة بتمنع تسجيل صف فاضي:</p>
+
+<pre><code>=LEN(TRIM($B2))&gt;0</code></pre>
+
+<p>يعني «الاسم لازم يبقى فيه حاجة غير المسافات». ده بيمنع الصفوف اللي بتتحسب في التقارير كأنها عملاء وهي فاضية.</p>
+
+<h2>التحقق على أكتر من خلية مع بعض</h2>
+
+<p>مثال عملي: «لو الحالة مدفوعة، لازم تاريخ الدفع يكون متسجل». حدد خلية تاريخ الدفع، واكتب:</p>
+
+<pre><code>=OR($C2&lt;&gt;"مدفوعة", LEN(TRIM($D2))&gt;0)</code></pre>
+
+<p>اقرأها كده: يا الحالة مش مدفوعة، يا تاريخ الدفع فيه قيمة. أي حالة تانية بتبقى مخالفة. القواعد المترابطة دي هي اللي بتمنع نص البيانات الناقصة، وبتوفر مراجعة يدوية كل شهر.</p>
+
+</div>
+<div class="ad-slot" data-slot="bottom" aria-hidden="true"></div>
+</article>
+<nav class="pager"><a href="protect.html">→ حماية الشيت: خلي الناس تدخل بس متغيرش</a><a href="conditional-format.html">خلي الشيت ينبهك لوحده ←</a></nav>
+</main>
+<footer class="site">
+  <p>شيت — إكسل بالعربي للشغل الصغير</p>
+  <p class="small"><a href="../about.html">عن الموقع</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>
